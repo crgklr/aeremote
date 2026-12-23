@@ -1,7 +1,7 @@
 window.remote {
   background: #0c0c0e;
   color: #f5f5f7;
-  font-family: "SF Pro Text", "SF Pro Display", "Inter", sans-serif;
+  font-family: "SF Pro Text", "SF Pro Display", "Inter", "Adwaita Sans", sans-serif;
 }
 window.remote.csd { border-radius: 30px; }
 window.remote.maximized, window.remote.fullscreen, window.remote.tiled, window.remote.tiled-top,
@@ -45,7 +45,7 @@ window.remote.tiled-bottom, window.remote.tiled-left, window.remote.tiled-right 
 .tv-name > button { border-radius: 99px; padding: 5px 14px; background: none; box-shadow: none; }
 .tv-name > button:hover, .tv-name > button:checked { background-color: rgba(255,255,255,0.10); }
 .tv-name label { font-size: 15px; font-weight: 600; }
-popover.tvs > contents { border-radius: 18px; padding: 6px; background-color: #2a2a2e; font-family: "SF Pro Text", "Inter", sans-serif; }
+popover.tvs > contents { border-radius: 18px; padding: 6px; background-color: #2a2a2e; font-family: "SF Pro Text", "Inter", "Adwaita Sans", sans-serif; }
 popover.tvs > arrow { background: none; border: none; }
 popover.tvs button { border-radius: 12px; padding: 9px 12px; font-weight: 400; background: none; box-shadow: none; }
 popover.tvs button:hover, popover.tvs button:focus-visible { background-color: rgba(255,255,255,0.09); }
@@ -66,7 +66,7 @@ scale.scrub:hover slider { opacity: 1; }
 .type-field { border-radius: 14px; min-height: 46px; font-size: 16px; padding: 0 14px; background-color: rgba(255,255,255,0.12); outline: none; box-shadow: none; caret-color: #0a84ff; }
 
 /* Choosing and pairing */
-.big-title { font-family: "SF Pro Display", "Inter", sans-serif; font-size: 27px; font-weight: 700; }
+.big-title { font-family: "SF Pro Display", "Inter", "Adwaita Sans", sans-serif; font-size: 27px; font-weight: 700; }
 .body { font-size: 15px; color: rgba(245,245,247,0.62); }
 .tv-row { border-radius: 18px; padding: 15px 17px; background: rgba(255,255,255,0.08); box-shadow: none; font-weight: 400; }
 .tv-row:hover { background: rgba(255,255,255,0.13); }

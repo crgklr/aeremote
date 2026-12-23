@@ -4,10 +4,12 @@
 """
 import os
 import sys
+import tempfile
 import traceback
 
 import gi
 
+gi.require_version("Gdk", "4.0")
 gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
 from gi.repository import Gdk, GLib, Gtk  # noqa: E402
@@ -15,7 +17,7 @@ from gi.repository import Gdk, GLib, Gtk  # noqa: E402
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from aeremote.app import RemoteApp  # noqa: E402
 from aeremote import app as app_module  # noqa: E402
-from aeremote.demo import DemoRemote  # noqa: E402
+from aeremote.demo import DemoRemote, _art  # noqa: E402
 
 out = sys.argv[1]
 heard = []
@@ -35,12 +37,14 @@ app = RemoteApp(DemoRemote, "io.github.aersuite.aeremote.Shots")
 
 def shoot(name):
     win = app.get_active_window()
-    snap = Gtk.Snapshot()
-    Gtk.WidgetPaintable.new(win).snapshot(snap, win.get_width() * 2, win.get_height() * 2)
-    node = snap.to_node()
-    if not node:
-        print("EMPTY", name)
-        return
+    for _ in range(50):  # there is nothing to take between a change and its drawing
+        snap = Gtk.Snapshot()
+        Gtk.WidgetPaintable.new(win).snapshot(snap, win.get_width() * 2, win.get_height() * 2)
+        node = snap.to_node()
+        if node:
+            break
+        GLib.MainContext.default().iteration(True)
+    assert node, f"{name} is empty"
     win.get_renderer().render_texture(node, None).save_to_png(f"{out}/{name}.png")
     print(name, win.get_css_classes(), win.get_width(), win.get_height(), flush=True)
 
@@ -129,14 +133,15 @@ def script():
     yield 300
     shoot("9-typing")
     win._show_typing(None)
-    icons = os.path.expanduser("~/.cache/aeremote/icons/")
-    for app_id in ("com.google.ios.youtube", "com.disney.disneyplus"):
-        if os.path.exists(icons + app_id):
-            win._event("icons", {app_id: icons + app_id})
-            win._event("app", app_id)
-            win._event("artwork", None)
-            yield 1200
-            shoot("11-" + app_id)
+    icon = os.path.join(tempfile.mkdtemp(), "icon.png")  # without artwork, the app's icon stands in
+    with open(icon, "wb") as fh:
+        fh.write(_art())
+    win._event("icons", {"example.app": icon})
+    win._event("app", "example.app")
+    win._event("artwork", None)
+    yield 1200
+    assert win.now.art.texture, "the app icon is not shown"
+    shoot("11-app-icon")
     win._event("playing", None)
     win._event("volume", None)
     win._event("power", False)
