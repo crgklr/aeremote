@@ -1,0 +1,7 @@
+# Pinned: tv.py uses pyatv's Companion internals for true button down/up.
+pyatv==0.18.0
+# srptools 2.0 made an argument keyword-only that pyatv 0.18.0 passes by
+# position, so every pairing fails with it.
+srptools<2
+# Click sounds. pyatv needs it too.
+miniaudio

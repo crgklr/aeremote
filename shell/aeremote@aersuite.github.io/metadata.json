@@ -1,0 +1,7 @@
+{
+  "uuid": "aeremote@aersuite.github.io",
+  "name": "AeRemote",
+  "description": "A Quick Settings tile that opens the Apple TV remote.",
+  "shell-version": ["48", "49", "50"],
+  "url": ""
+}

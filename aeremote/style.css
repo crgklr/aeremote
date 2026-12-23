@@ -1,0 +1,88 @@
+window.remote {
+  background: #0c0c0e;
+  color: #f5f5f7;
+  font-family: "SF Pro Text", "SF Pro Display", "Inter", sans-serif;
+}
+window.remote.csd { border-radius: 30px; }
+window.remote.maximized, window.remote.fullscreen, window.remote.tiled, window.remote.tiled-top,
+window.remote.tiled-bottom, window.remote.tiled-left, window.remote.tiled-right { border-radius: 0; }
+.remote headerbar { background: none; box-shadow: none; min-height: 50px; }
+.dim { opacity: 0.45; }
+
+/* Buttons: black glass, lit from above */
+.key {
+  border-radius: 999px;
+  color: #f5f5f7;
+  background-image: linear-gradient(to bottom, #333338, #242428);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.10), inset 0 0 0 0.8px rgba(255,255,255,0.05), 0 3px 10px rgba(0,0,0,0.35);
+  transition: filter 160ms ease-out;
+}
+.key.pressed { filter: brightness(1.45); transition-duration: 40ms; }
+.level { background-color: rgba(255,255,255,0.17); transition: min-height 160ms ease-out; }
+
+.small-key { border-radius: 999px; color: #f5f5f7; background-color: rgba(255,255,255,0.10); transition: background-color 160ms; }
+.small-key.pressed { background-color: rgba(255,255,255,0.28); }
+.small-key.asleep { color: #ff6961; }
+
+/* Touch surface */
+.pad {
+  border-radius: 44px;
+  background-image: linear-gradient(to bottom, #2b2b30, #1d1d21);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.09), inset 0 0 0 0.8px rgba(255,255,255,0.05), 0 6px 22px rgba(0,0,0,0.40);
+  transition: opacity 250ms;
+}
+.pad.asleep { opacity: 0.55; }
+.dot { border-radius: 3.5px; background-color: rgba(255,255,255,0.28); transition: all 260ms ease-out; }
+.dot.lit { background-color: #fff; box-shadow: 0 0 7px 1px rgba(255,255,255,0.40); transition-duration: 40ms; }
+.light {
+  background-image: radial-gradient(circle, rgba(255,255,255,0.20), rgba(255,255,255,0.07) 38%, rgba(255,255,255,0) 68%);
+  opacity: 0; transition: opacity 420ms ease-out;
+}
+.light.on { opacity: 1; transition-duration: 60ms; }
+.pad-note { font-size: 15px; color: rgba(245,245,247,0.62); }
+
+/* TV name in the header */
+.tv-name > button { border-radius: 99px; padding: 5px 14px; background: none; box-shadow: none; }
+.tv-name > button:hover, .tv-name > button:checked { background-color: rgba(255,255,255,0.10); }
+.tv-name label { font-size: 15px; font-weight: 600; }
+popover.tvs > contents { border-radius: 18px; padding: 6px; background-color: #2a2a2e; font-family: "SF Pro Text", "Inter", sans-serif; }
+popover.tvs > arrow { background: none; border: none; }
+popover.tvs button { border-radius: 12px; padding: 9px 12px; font-weight: 400; background: none; box-shadow: none; }
+popover.tvs button:hover, popover.tvs button:focus-visible { background-color: rgba(255,255,255,0.09); }
+popover.tvs separator { margin: 5px 10px; background-color: rgba(255,255,255,0.08); }
+
+/* Now playing */
+.art { border-radius: 9px; background-color: rgba(255,255,255,0.08); }
+.np-title { font-size: 14px; font-weight: 600; }
+.np-detail { font-size: 13px; color: rgba(245,245,247,0.60); }
+.np-time { font-size: 11px; font-feature-settings: "tnum"; color: rgba(245,245,247,0.50); }
+scale.scrub { padding: 6px 0; min-height: 4px; }
+scale.scrub trough { min-height: 4px; border-radius: 9px; background-color: rgba(255,255,255,0.18); }
+scale.scrub highlight { min-height: 4px; border-radius: 9px; background-color: rgba(255,255,255,0.85); }
+scale.scrub slider { min-width: 10px; min-height: 10px; margin: -5px; background: #fff; box-shadow: none; opacity: 0; transition: opacity 150ms; }
+scale.scrub:hover slider { opacity: 1; }
+
+/* Typing */
+.type-field { border-radius: 14px; min-height: 46px; font-size: 16px; padding: 0 14px; background-color: rgba(255,255,255,0.12); outline: none; box-shadow: none; caret-color: #0a84ff; }
+
+/* Choosing and pairing */
+.big-title { font-family: "SF Pro Display", "Inter", sans-serif; font-size: 27px; font-weight: 700; }
+.body { font-size: 15px; color: rgba(245,245,247,0.62); }
+.tv-row { border-radius: 18px; padding: 15px 17px; background: rgba(255,255,255,0.08); box-shadow: none; font-weight: 400; }
+.tv-row:hover { background: rgba(255,255,255,0.13); }
+.tv-row .name { font-size: 16px; font-weight: 600; }
+.text-key { text-decoration: none; color: #0a84ff; font-size: 15px; font-weight: 500; background: none; box-shadow: none; border-radius: 99px; padding: 8px 18px; }
+.text-key:hover { background: rgba(10,132,255,0.14); }
+.code-digit { min-width: 54px; min-height: 68px; border-radius: 16px; font-size: 31px; font-weight: 600; font-feature-settings: "tnum"; background-color: rgba(255,255,255,0.09); transition: box-shadow 150ms; }
+.code:focus .code-digit.next { box-shadow: inset 0 0 0 2px #0a84ff; }
+@keyframes shake { 20% { transform: translateX(-11px); } 40% { transform: translateX(9px); } 60% { transform: translateX(-6px); } 80% { transform: translateX(3px); } }
+.shake { animation: shake 420ms ease-in-out; }
+
+/* Apps */
+bottom-sheet.apps > sheet { background-color: #1c1c1f; border-radius: 28px 28px 0 0; }
+.sheet-title { font-size: 20px; font-weight: 700; }
+.app { padding: 6px 3px; border-radius: 16px; background: none; box-shadow: none; }
+.app:hover { background-color: rgba(255,255,255,0.07); }
+.app .tile { border-radius: 13px; background-image: linear-gradient(to bottom, #48484e, #333338); box-shadow: 0 2px 8px rgba(0,0,0,0.35); }
+.app .initial { font-size: 24px; font-weight: 600; color: rgba(255,255,255,0.80); }
+.app .name { font-size: 12px; font-weight: 400; color: rgba(245,245,247,0.75); }
