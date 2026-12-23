@@ -35,7 +35,7 @@ cp -a %{tree}/. %{buildroot}/
 /usr/bin/aeremote
 /usr/lib/aeremote
 /usr/share/applications/io.github.crgklr.aeremote.desktop
-/usr/share/icons/hicolor/scalable/apps/io.github.crgklr.aeremote.svg
+/usr/share/icons/hicolor/*/apps/io.github.crgklr.aeremote.png
 /usr/share/metainfo/io.github.crgklr.aeremote.metainfo.xml
 %dir /usr/share/gnome-shell
 %dir /usr/share/gnome-shell/extensions

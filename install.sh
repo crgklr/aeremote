@@ -19,7 +19,7 @@ DATA="${XDG_DATA_HOME:-$HOME/.local/share}"
 APP="$DATA/aeremote"
 BIN="$HOME/.local/bin/aeremote"
 DESKTOP="$DATA/applications/$ID.desktop"
-ICON="$DATA/icons/hicolor/scalable/apps/$ID.svg"
+ICONS="$DATA/icons/hicolor"
 TILE=aeremote@crgklr.github.io
 SHELL_EXT="$DATA/gnome-shell/extensions/$TILE"
 RUNTIME=lib/aeremote/runtime/bin/python3  # only the .tar.gz has it
@@ -54,7 +54,7 @@ case "${1:-}" in
     --uninstall|--purge)
         tile off
         rm -rf "$APP" "$SHELL_EXT"
-        rm -f "$BIN" "$DESKTOP" "$ICON"
+        rm -f "$BIN" "$DESKTOP" "$ICONS"/*/apps/"$ID".*
         if [ "$1" = --purge ]; then
             rm -rf "${XDG_CONFIG_HOME:-$HOME/.config}/aeremote" "${XDG_CACHE_HOME:-$HOME/.cache}/aeremote"
         fi
@@ -65,9 +65,9 @@ case "${1:-}" in
     *) sed -n '2,6p' "$0" | sed 's/^# \{0,1\}//'; exit 2 ;;
 esac
 
-mkdir -p "$(dirname "$BIN")" "$(dirname "$DESKTOP")" "$(dirname "$ICON")"
+mkdir -p "$(dirname "$BIN")" "$(dirname "$DESKTOP")" "$ICONS"
 if [ -x "$HERE/$RUNTIME" ]; then
-    icon="$HERE/share/icons/hicolor/scalable/apps/$ID.svg"
+    icons="$HERE/share/icons/hicolor"
     desktop="$HERE/share/applications/$ID.desktop"
     extension="$HERE/share/gnome-shell/extensions/$TILE"
     rm -rf "$APP" "$BIN"
@@ -75,7 +75,7 @@ if [ -x "$HERE/$RUNTIME" ]; then
     cp -r "$HERE/bin" "$HERE/lib" "$HERE/share" "$APP/"
     ln -s "$APP/bin/aeremote" "$BIN"
 else
-    icon="$HERE/data/icon.svg"
+    icons="$HERE/data/icons/hicolor"
     desktop="$HERE/data/$ID.desktop"
     extension="$HERE/shell/$TILE"
     python3 -c 'import gi
@@ -97,7 +97,8 @@ PYTHONPATH="$APP" exec "$APP/venv/bin/python" -P -m aeremote "\$@"
 SH
     chmod +x "$BIN"
 fi
-cp "$icon" "$ICON"
+rm -f "$ICONS/scalable/apps/$ID.svg"  # the icon before 0.1.2
+cp -r "$icons/." "$ICONS/"
 sed "s|^Exec=.*|Exec=$BIN|" "$desktop" > "$DESKTOP"
 refresh
 if command -v gnome-shell >/dev/null; then

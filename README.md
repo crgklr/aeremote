@@ -111,3 +111,7 @@ get their source code.
 
 AeRemote is not affiliated with or endorsed by Apple. Apple TV and AirPlay are
 trademarks of Apple Inc.
+
+The hand in the app icon is a render of
+[Hand gesture1](https://sketchfab.com/3d-models/hand-gesture1-4373c37a0dde401facb10973a7935d15) by Nol22,
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), recolored and combined with our own drawing.

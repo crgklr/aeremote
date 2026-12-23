@@ -41,12 +41,14 @@ python3 -m pip install -q --root-user-action=ignore --disable-pip-version-check 
     --no-deps --only-binary :all: --require-hashes --target "$APP/vendor" "${lists[@]}"
 rm -rf "$APP/vendor/bin"  # pyatv's command-line tools
 python3 /src/packaging/check_vendor.py "$APP/vendor" "$DOCS/third-party"
+install -Dm644 /src/data/icons/CREDITS.txt "$DOCS/third-party/icon.txt"
 python3 -m compileall -q --invalidation-mode unchecked-hash -s "$TREE" -p / "$APP"
 
 launcher=aeremote
 [ $TARGET != portable ] || launcher=aeremote-portable
 install -Dm755 /src/packaging/$launcher "$TREE/usr/bin/aeremote"
-install -Dm644 /src/data/icon.svg "$TREE/usr/share/icons/hicolor/scalable/apps/$ID.svg"
+mkdir -p "$TREE/usr/share/icons"
+cp -r /src/data/icons/hicolor "$TREE/usr/share/icons/"
 install -Dm644 "/src/data/$ID.desktop" "$TREE/usr/share/applications/$ID.desktop"
 install -Dm644 "/src/data/$ID.metainfo.xml" "$TREE/usr/share/metainfo/$ID.metainfo.xml"
 mkdir -p "$TREE/usr/share/gnome-shell/extensions"
@@ -90,7 +92,7 @@ elif [ "$TARGET" = portable ]; then
         aa154fc9070614bbe7921f89db11efd1dba7a1f3a41685958110e2230f9c0ca1 "$DOCS/third-party/appimage-runtime/LICENSE"
     ln -s usr/bin/aeremote "$TREE/AppRun"
     cp "/src/data/$ID.desktop" "$TREE/"
-    cp /src/data/icon.svg "$TREE/$ID.svg"
+    cp "/src/data/icons/hicolor/256x256/apps/$ID.png" "$TREE/"
     # The update information lets AppImage updaters fetch new versions from
     # GitHub's releases; they compare against the .zsync file written beside it.
     cd /out

@@ -49,6 +49,9 @@
   </provides>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="0.1.2" date="2026-12-23">
+      <description><p>A new app icon.</p></description>
+    </release>
     <release version="0.1.1" date="2026-12-23">
       <description><p>Adds an AppImage and a .tar.gz for other distros, and fixes the window not opening on Fedora systems without gobject-introspection.</p></description>
     </release>
