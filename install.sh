@@ -13,13 +13,13 @@
 set -euo pipefail
 
 HERE=$(cd "$(dirname "$0")" && pwd)
-ID=io.github.aersuite.aeremote
+ID=io.github.crgklr.aeremote
 DATA="${XDG_DATA_HOME:-$HOME/.local/share}"
 APP="$DATA/aeremote"
 BIN="$HOME/.local/bin/aeremote"
 DESKTOP="$DATA/applications/$ID.desktop"
 ICON="$DATA/icons/hicolor/scalable/apps/$ID.svg"
-TILE=aeremote@aersuite.github.io
+TILE=aeremote@crgklr.github.io
 SHELL_EXT="$DATA/gnome-shell/extensions/$TILE"
 # Turns the Quick Settings tile on or off, leaving other extensions alone.
 tile() {

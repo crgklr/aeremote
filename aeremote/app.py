@@ -12,7 +12,7 @@ from .clicks import Clicks  # noqa: E402
 from .pad import Pad  # noqa: E402
 from .widgets import CodeField, Glyph, Rocker, RoundButton  # noqa: E402
 
-APP_ID = "io.github.aersuite.aeremote"
+APP_ID = "io.github.crgklr.aeremote"
 KEYS = {
     Gdk.KEY_Up: "up", Gdk.KEY_Down: "down", Gdk.KEY_Left: "left", Gdk.KEY_Right: "right",
     Gdk.KEY_KP_Up: "up", Gdk.KEY_KP_Down: "down", Gdk.KEY_KP_Left: "left", Gdk.KEY_KP_Right: "right",

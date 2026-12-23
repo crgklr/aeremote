@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <component type="desktop-application">
-  <id>io.github.aersuite.aeremote</id>
+  <id>io.github.crgklr.aeremote</id>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>GPL-3.0-or-later</project_license>
   <name>AeRemote</name>
   <summary>Control an Apple TV from this computer</summary>
-  <developer id="io.github.aersuite">
+  <developer id="io.github.crgklr">
     <name>Aer Suite</name>
   </developer>
   <description>
@@ -22,19 +22,19 @@
     </ul>
     <p>AeRemote is not affiliated with or endorsed by Apple.</p>
   </description>
-  <launchable type="desktop-id">io.github.aersuite.aeremote.desktop</launchable>
-  <icon type="stock">io.github.aersuite.aeremote</icon>
+  <launchable type="desktop-id">io.github.crgklr.aeremote.desktop</launchable>
+  <icon type="stock">io.github.crgklr.aeremote</icon>
   <categories>
     <category>AudioVideo</category>
     <category>Video</category>
   </categories>
-  <url type="homepage">https://github.com/aersuite/aeremote</url>
-  <url type="bugtracker">https://github.com/aersuite/aeremote/issues</url>
-  <url type="vcs-browser">https://github.com/aersuite/aeremote</url>
+  <url type="homepage">https://github.com/crgklr/aeremote</url>
+  <url type="bugtracker">https://github.com/crgklr/aeremote/issues</url>
+  <url type="vcs-browser">https://github.com/crgklr/aeremote</url>
   <screenshots>
     <screenshot type="default">
       <caption>The remote while something plays</caption>
-      <image>https://raw.githubusercontent.com/aersuite/aeremote/main/docs/screenshot.png</image>
+      <image>https://raw.githubusercontent.com/crgklr/aeremote/main/docs/screenshot.png</image>
     </screenshot>
   </screenshots>
   <supports>

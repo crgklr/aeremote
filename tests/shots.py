@@ -32,7 +32,7 @@ class SilentClicks:
 
 
 app_module.Clicks = SilentClicks
-app = RemoteApp(DemoRemote, "io.github.aersuite.aeremote.Shots")
+app = RemoteApp(DemoRemote, "io.github.crgklr.aeremote.Shots")
 
 
 def shoot(name):

@@ -4,8 +4,8 @@ set -euo pipefail
 
 TARGET=$1
 VERSION=$(cat /src/VERSION)
-ID=io.github.aersuite.aeremote
-TILE=aeremote@aersuite.github.io
+ID=io.github.crgklr.aeremote
+TILE=aeremote@crgklr.github.io
 TREE=/tmp/tree
 APP=$TREE/usr/lib/aeremote
 
@@ -64,11 +64,11 @@ else
 Package: aeremote
 Version: $VERSION-1~$TARGET
 Architecture: amd64
-Maintainer: Aer Suite <noreply@aersuite.github.io>
+Maintainer: Aer Suite <crgklr@users.noreply.github.com>
 Installed-Size: $(du -sk "$TREE/usr" | cut -f1)
 Section: video
 Priority: optional
-Homepage: https://github.com/aersuite/aeremote
+Homepage: https://github.com/crgklr/aeremote
 Depends: python3 (>= $abi), python3 (<< $next), libc6, libstdc++6, python3-gi, gir1.2-gtk-4.0, gir1.2-adw-1 (>= 1.6), $(echo $DISTRO_PYTHON | sed 's/ /, /g')
 Recommends: libpulse0
 Description: Apple TV remote for the Linux desktop

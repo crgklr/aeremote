@@ -6,7 +6,7 @@ An Apple TV remote for Linux (GTK 4, libadwaita, [pyatv](https://pyatv.dev)).
 
 ## Install
 
-Packages are on the [releases page](https://github.com/aersuite/aeremote/releases):
+Packages are on the [releases page](https://github.com/crgklr/aeremote/releases):
 
 | Distro | Install |
 |---|---|
@@ -34,7 +34,7 @@ On GNOME 48, 49 and 50 there is also a **TV Remote** tile for Quick Settings (th
 menu at the top right). Clicking it opens the remote.
 
 - From a package: log out and back in, then turn on **AeRemote** in the
-  Extensions app, or run `gnome-extensions enable aeremote@aersuite.github.io`.
+  Extensions app, or run `gnome-extensions enable aeremote@crgklr.github.io`.
   A package cannot turn it on for you.
 - From `install.sh`: it is already on; log out and back in once for it to appear.
 

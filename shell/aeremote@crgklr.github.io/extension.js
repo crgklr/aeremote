@@ -8,7 +8,7 @@ import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import {QuickToggle, SystemIndicator} from 'resource:///org/gnome/shell/ui/quickSettings.js';
 
-const APP = 'io.github.aersuite.aeremote.desktop';
+const APP = 'io.github.crgklr.aeremote.desktop';
 
 const RemoteTile = GObject.registerClass(
 class RemoteTile extends QuickToggle {

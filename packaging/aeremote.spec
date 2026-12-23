@@ -9,7 +9,7 @@ Version:  %{app_version}
 Release:  1%{?dist}
 Summary:  Apple TV remote for the Linux desktop
 License:  GPL-3.0-or-later AND MIT AND BSD-3-Clause AND LGPL-2.1-or-later AND (Apache-2.0 OR BSD-3-Clause)
-URL:      https://github.com/aersuite/aeremote
+URL:      https://github.com/crgklr/aeremote
 Requires: python(abi) = %{python_abi}
 Requires: python3-gobject
 Requires: gtk4
@@ -32,9 +32,9 @@ cp -a %{tree}/. %{buildroot}/
 %license /usr/share/licenses/aeremote
 /usr/bin/aeremote
 /usr/lib/aeremote
-/usr/share/applications/io.github.aersuite.aeremote.desktop
-/usr/share/icons/hicolor/scalable/apps/io.github.aersuite.aeremote.svg
-/usr/share/metainfo/io.github.aersuite.aeremote.metainfo.xml
+/usr/share/applications/io.github.crgklr.aeremote.desktop
+/usr/share/icons/hicolor/scalable/apps/io.github.crgklr.aeremote.svg
+/usr/share/metainfo/io.github.crgklr.aeremote.metainfo.xml
 %dir /usr/share/gnome-shell
 %dir /usr/share/gnome-shell/extensions
-/usr/share/gnome-shell/extensions/aeremote@aersuite.github.io
+/usr/share/gnome-shell/extensions/aeremote@crgklr.github.io
