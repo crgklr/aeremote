@@ -1,4 +1,4 @@
-# The Python packages that ship inside the .rpm and .deb files, because the
+# The Python packages that ship inside every download, because the
 # distros lack them or have them too old for pyatv. Everything else pyatv needs
 # is a normal package dependency (see scripts/package.sh).
 # Wheels are for x86_64, Python 3.13 (Debian 13) and 3.14 (Fedora 44, Ubuntu 26.04).

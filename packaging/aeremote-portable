@@ -1,0 +1,4 @@
+#!/bin/sh
+# Starts AeRemote with the Python and GTK that came with it.
+here=$(dirname "$(readlink -f "$0")")
+exec "$here/../lib/aeremote/runtime/bin/python3" -I -m aeremote "$@"

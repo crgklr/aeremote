@@ -13,12 +13,24 @@ Packages are on the [releases page](https://github.com/crgklr/aeremote/releases)
 | Fedora 44 | `sudo dnf install ./aeremote-*.fc44.x86_64.rpm` |
 | Debian 13 | `sudo apt install ./aeremote_*debian13_amd64.deb` |
 | Ubuntu 26.04 | `sudo apt install ./aeremote_*ubuntu26.04_amd64.deb` |
+| Others, nothing to install | `chmod +x AeRemote-*.AppImage`, then open it |
+| Others, for yourself only | Unpack `aeremote-*-x86_64.tar.gz` and run its `./install.sh` |
 
-Or, on any distro with PyGObject, GTK 4 and libadwaita 1.6 or newer, install it
-for yourself only, from this folder:
+The AppImage and the `.tar.gz` hold the same files: AeRemote with its own Python,
+GTK 4 and libadwaita. They need a 64-bit Intel or AMD computer with a desktop and
+glibc 2.39 or newer, and are tried on Fedora 44, Debian 13, Ubuntu 26.04 and Arch.
+The AppImage does not add AeRemote to the app grid or Quick Settings; the
+`.tar.gz` does both, or runs from its folder with `bin/aeremote`. AppImage
+updaters such as Gear Lever can fetch new versions.
+
+On any distro with PyGObject, GTK 4 and libadwaita 1.6 or newer, `install.sh` also
+works from a copy of this repository:
 
     ./install.sh                # install or update
     ./install.sh --uninstall    # remove it; keeps TV pairings
+
+`SHA256SUMS` on the releases page lists every download; check yours with
+`sha256sum -c --ignore-missing SHA256SUMS`.
 
 Then open **AeRemote** from the app grid, or run `aeremote`.
 `aeremote --demo` tries the window with a pretend TV.
@@ -84,11 +96,17 @@ Esc goes back to the remote.
   podman container, into `dist/`. `packaging/vendor.txt` lists the Python
   packages that ship inside it
 
+- `scripts/package.sh portable`: the AppImage and the `.tar.gz`, put together from
+  Debian 13 by `packaging/runtime.sh`; `tests/portable.sh` tries both on another distro
+
 ## License
 
 GPL-3.0-or-later. The packages also contain other people's Python packages under
 their own licenses, listed in `third-party/THIRD-PARTY.txt` in
 `/usr/share/licenses/aeremote` (Fedora) or `/usr/share/doc/aeremote` (Debian, Ubuntu).
+The AppImage and the `.tar.gz` have that in `share/doc/aeremote`, and
+`third-party/runtime/PACKAGES.txt` lists the Debian packages inside, with where to
+get their source code.
 
 AeRemote is not affiliated with or endorsed by Apple. Apple TV and AirPlay are
 trademarks of Apple Inc.

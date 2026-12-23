@@ -5,7 +5,8 @@
 #   ./install.sh --uninstall   remove it; keeps TV pairings
 #   ./install.sh --purge       remove it and its pairings
 #
-# Needs PyGObject, GTK 4 and libadwaita 1.6 or newer:
+# In the unpacked .tar.gz everything it needs is included. From the source it
+# needs PyGObject, GTK 4 and libadwaita 1.6 or newer:
 #   Fedora:          python3-gobject gtk4 libadwaita
 #   Debian, Ubuntu:  python3-gi python3-venv gir1.2-gtk-4.0 gir1.2-adw-1
 # Everything else goes in its own venv. (There are .rpm and .deb packages too;
@@ -21,9 +22,14 @@ DESKTOP="$DATA/applications/$ID.desktop"
 ICON="$DATA/icons/hicolor/scalable/apps/$ID.svg"
 TILE=aeremote@crgklr.github.io
 SHELL_EXT="$DATA/gnome-shell/extensions/$TILE"
+RUNTIME=lib/aeremote/runtime/bin/python3  # only the .tar.gz has it
+PYTHON=python3
+for place in "$APP" "$HERE"; do
+    [ ! -x "$place/$RUNTIME" ] || PYTHON="$place/$RUNTIME"
+done
 # Turns the Quick Settings tile on or off, leaving other extensions alone.
 tile() {
-    python3 - "$TILE" "$1" <<'PY'
+    "$PYTHON" - "$TILE" "$1" <<'PY'
 import sys
 from gi.repository import Gio
 source = Gio.SettingsSchemaSource.get_default()
@@ -59,35 +65,47 @@ case "${1:-}" in
     *) sed -n '2,6p' "$0" | sed 's/^# \{0,1\}//'; exit 2 ;;
 esac
 
-python3 -c 'import gi
+mkdir -p "$(dirname "$BIN")" "$(dirname "$DESKTOP")" "$(dirname "$ICON")"
+if [ -x "$HERE/$RUNTIME" ]; then
+    icon="$HERE/share/icons/hicolor/scalable/apps/$ID.svg"
+    desktop="$HERE/share/applications/$ID.desktop"
+    extension="$HERE/share/gnome-shell/extensions/$TILE"
+    rm -rf "$APP" "$BIN"
+    mkdir -p "$APP"
+    cp -r "$HERE/bin" "$HERE/lib" "$HERE/share" "$APP/"
+    ln -s "$APP/bin/aeremote" "$BIN"
+else
+    icon="$HERE/data/icon.svg"
+    desktop="$HERE/data/$ID.desktop"
+    extension="$HERE/shell/$TILE"
+    python3 -c 'import gi
 gi.require_version("Gtk", "4.0"); gi.require_version("Adw", "1")
 from gi.repository import Adw; Adw.BottomSheet' 2>/dev/null ||
-    die "PyGObject, GTK 4 and libadwaita 1.6+ are needed; the top of this script lists the packages."
-
-mkdir -p "$APP" "$(dirname "$BIN")" "$(dirname "$DESKTOP")" "$(dirname "$ICON")"
-want=$(python3 -c 'import sys; print("%d.%d" % sys.version_info[:2])')
-have=$("$APP/venv/bin/python" -c 'import sys; print("%d.%d" % sys.version_info[:2])' 2>/dev/null || true)
-if [ "$want" != "$have" ]; then
-    rm -rf "$APP/venv"
-    python3 -m venv --system-site-packages "$APP/venv"
-fi
-"$APP/venv/bin/python" -m pip install --quiet --disable-pip-version-check -r "$HERE/requirements.txt"
-rm -rf "$APP/aeremote"
-cp -r "$HERE/aeremote" "$APP/"
-cp "$HERE/data/icon.svg" "$ICON"
-cat > "$BIN" <<SH
+        die "PyGObject, GTK 4 and libadwaita 1.6+ are needed; the top of this script lists the packages."
+    want=$(python3 -c 'import sys; print("%d.%d" % sys.version_info[:2])')
+    have=$("$APP/venv/bin/python" -c 'import sys; print("%d.%d" % sys.version_info[:2])' 2>/dev/null || true)
+    if [ "$want" != "$have" ]; then
+        rm -rf "$APP"
+        python3 -m venv --system-site-packages "$APP/venv"
+    fi
+    "$APP/venv/bin/python" -m pip install --quiet --disable-pip-version-check -r "$HERE/requirements.txt"
+    rm -rf "$APP/aeremote" "$BIN"
+    cp -r "$HERE/aeremote" "$APP/"
+    cat > "$BIN" <<SH
 #!/bin/sh
 PYTHONPATH="$APP" exec "$APP/venv/bin/python" -P -m aeremote "\$@"
 SH
-chmod +x "$BIN"
-sed "s|^Exec=.*|Exec=$BIN|" "$HERE/data/$ID.desktop" > "$DESKTOP"
+    chmod +x "$BIN"
+fi
+cp "$icon" "$ICON"
+sed "s|^Exec=.*|Exec=$BIN|" "$desktop" > "$DESKTOP"
 refresh
 if command -v gnome-shell >/dev/null; then
     new=no
     [ -d "$SHELL_EXT" ] || new=yes
     rm -rf "$SHELL_EXT"
     mkdir -p "$(dirname "$SHELL_EXT")"
-    cp -r "$HERE/shell/$TILE" "$SHELL_EXT"
+    cp -r "$extension" "$SHELL_EXT"
     tile on
     [ $new = no ] || echo "Log out and back in once to see the TV Remote tile in Quick Settings."
 fi

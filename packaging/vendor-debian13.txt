@@ -1,4 +1,5 @@
-# On top of vendor.txt: Debian 13 has cryptography 43 and pyatv needs 44.0.1.
+# On top of vendor.txt, for Debian 13 and the portable downloads made from it: it
+# has cryptography 43 and pyatv needs 44.0.1.
 cryptography==51.0.1 --hash=sha256:17805e0fa1d90997b0841d4091e7f96b333af9ad5807f6dfee3ea2e630f5ed54
 # cryptography 51 needs cffi 2.
 cffi==2.1.1 --hash=sha256:a931079504ecc49efed7744c476a5c343a92fabf66dec2db95edb1b2fdc770e2
