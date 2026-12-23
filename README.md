@@ -19,6 +19,7 @@ Packages are on the [releases page](https://github.com/crgklr/aeremote/releases)
 The AppImage and the `.tar.gz` hold the same files: AeRemote with its own Python,
 GTK 4 and libadwaita. They need a 64-bit Intel or AMD computer with a desktop and
 glibc 2.39 or newer, and are tried on Fedora 44, Debian 13, Ubuntu 26.04 and Arch.
+The AppImage also needs FUSE 3, which most desktops already have.
 The AppImage does not add AeRemote to the app grid or Quick Settings; the
 `.tar.gz` does both, or runs from its folder with `bin/aeremote`. AppImage
 updaters such as Gear Lever can fetch new versions.
