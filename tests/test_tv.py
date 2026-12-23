@@ -94,9 +94,16 @@ async def find(self, **_where):
 async def no_icons(_wanted, _path):
     pass
 
+old = os.path.join(home.name, tv.OLD_NAME)
+os.mkdir(old)
+with open(os.path.join(old, "settings.json"), "w", encoding="utf-8") as fh:
+    fh.write('{"names": {"x": "Den"}}')
 tv.Remote._find = find
 tv.Remote._download_icons = staticmethod(no_icons)
 remote = tv.Remote(emit, lambda fn, *a: fn(*a))
+until("the earlier settings are copied, and kept",
+      lambda: remote.settings == {"names": {"x": "Den"}} and os.listdir(old) == ["settings.json"])
+until("and stay private", lambda: stat.S_IMODE(os.stat(tv.config_dir()).st_mode) == 0o700)
 remote.scan()
 until("scan lists the TV, unpaired", lambda: latest.get("tvs") and not latest["tvs"][0]["paired"])
 tv_id = latest["tvs"][0]["id"]

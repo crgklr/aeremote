@@ -13,6 +13,7 @@ import collections
 import json
 import logging
 import os
+import shutil
 import threading
 import time
 
@@ -31,6 +32,7 @@ from . import youtube
 log = logging.getLogger("aeremote")
 
 NAME = "AeRemote"
+OLD_NAME = "nixremote"  # what the app was called before; see carry_over_settings
 BUTTONS = {
     "up": HidCommand.Up, "down": HidCommand.Down, "left": HidCommand.Left,
     "right": HidCommand.Right, "select": HidCommand.Select, "back": HidCommand.Menu,
@@ -45,6 +47,22 @@ ICON_URL = "https://itunes.apple.com/lookup"
 
 def config_dir():
     return os.path.join(os.environ.get("XDG_CONFIG_HOME") or os.path.expanduser("~/.config"), "aeremote")
+
+
+def carry_over_settings():
+    """Copy the pairings and settings of this app's earlier name, once."""
+    new, old = config_dir(), os.path.join(os.path.dirname(config_dir()), OLD_NAME)
+    if os.path.exists(new) or not os.path.isdir(old):
+        return
+    part = new + ".new"  # renamed into place, so a copy cut short is never used
+    try:
+        shutil.rmtree(part, ignore_errors=True)
+        shutil.copytree(old, part)
+        os.chmod(part, 0o700)
+        os.rename(part, new)
+    except (OSError, shutil.Error) as err:
+        log.warning("the earlier settings could not be copied: %s", err)
+        shutil.rmtree(part, ignore_errors=True)
 
 
 def cache_dir():
@@ -105,6 +123,7 @@ class _Listener(DeviceListener, PowerListener, KeyboardListener, AudioListener, 
 class Remote:
     def __init__(self, emit, post):
         self._emit_ui, self._post = emit, post
+        carry_over_settings()
         self.settings = self._load_settings()
         self.loop = asyncio.new_event_loop()
         self.storage = None

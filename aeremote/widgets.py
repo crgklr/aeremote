@@ -36,7 +36,7 @@ def rgba(text):
 
 class Glyph(Gtk.Widget):
     """A line icon in the current text color, sharp at any scale."""
-    __gtype_name__ = "NixGlyph"
+    __gtype_name__ = "AerGlyph"
 
     def __init__(self, name, size=24, **kwargs):
         super().__init__(halign=Gtk.Align.CENTER, valign=Gtk.Align.CENTER, can_target=False, **kwargs)
@@ -63,7 +63,7 @@ class Glyph(Gtk.Widget):
 
 class Springy(Gtk.Widget):
     """Holds one child that can shrink and tilt, and springs back."""
-    __gtype_name__ = "NixSpringy"
+    __gtype_name__ = "AerSpringy"
 
     def __init__(self, child, **kwargs):
         super().__init__(**kwargs)
@@ -107,7 +107,7 @@ class Springy(Gtk.Widget):
 
 class RoundButton(Springy):
     """A round remote button. Reports real press and release, so holding works."""
-    __gtype_name__ = "NixRoundButton"
+    __gtype_name__ = "AerRoundButton"
     __gsignals__ = {"click": (GObject.SignalFlags.RUN_FIRST, None, (bool,)),  # by mouse only: True going down, False coming up
                     "down": (GObject.SignalFlags.RUN_FIRST, None, ()),
                     "up": (GObject.SignalFlags.RUN_FIRST, None, ())}
@@ -143,7 +143,7 @@ class RoundButton(Springy):
 
 class Rocker(Springy):
     """Volume: one tall pill. Upper half up, lower half down, repeats while held."""
-    __gtype_name__ = "NixRocker"
+    __gtype_name__ = "AerRocker"
     __gsignals__ = {"click": (GObject.SignalFlags.RUN_FIRST, None, (bool,)),  # by mouse only: True going down, False coming up
                     "step": (GObject.SignalFlags.RUN_FIRST, None, (int,)),
                     "mute": (GObject.SignalFlags.RUN_FIRST, None, ())}
@@ -215,7 +215,7 @@ class Rocker(Springy):
 
 class CodeField(Gtk.Box):
     """Four boxes for the code on the TV; reports itself when full."""
-    __gtype_name__ = "NixCodeField"
+    __gtype_name__ = "AerCodeField"
     __gsignals__ = {"complete": (GObject.SignalFlags.RUN_FIRST, None, (str,))}
 
     def __init__(self):

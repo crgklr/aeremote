@@ -18,7 +18,7 @@ LIGHT = 220
 
 class Surface(Gtk.Widget):
     """What is seen: the plate, its four dots, and the light under the finger."""
-    __gtype_name__ = "NixSurface"
+    __gtype_name__ = "AerSurface"
 
     def __init__(self):
         super().__init__(css_classes=["pad"], overflow=Gtk.Overflow.HIDDEN)
@@ -69,7 +69,7 @@ class Surface(Gtk.Widget):
 
 
 class Pad(Springy):
-    __gtype_name__ = "NixPad"
+    __gtype_name__ = "AerPad"
     __gsignals__ = {"click": (GObject.SignalFlags.RUN_FIRST, None, (bool,)),  # True going down, False coming up
                     "down": (GObject.SignalFlags.RUN_FIRST, None, (str,)),
                     "up": (GObject.SignalFlags.RUN_FIRST, None, (str,)),

@@ -61,7 +61,7 @@ def link(label, action):
 
 class Picture(Gtk.Widget):
     """An image cropped to fill a fixed, rounded frame."""
-    __gtype_name__ = "NixPicture"
+    __gtype_name__ = "AerPicture"
 
     def __init__(self, width, height, css, shaped=False):
         """shaped: keep the height but take the width from the picture, within reason."""
@@ -95,7 +95,7 @@ class Picture(Gtk.Widget):
 
 class Backdrop(Gtk.Widget):
     """The window's background: a soft wash of color from whatever is playing."""
-    __gtype_name__ = "NixBackdrop"
+    __gtype_name__ = "AerBackdrop"
 
     def __init__(self):
         super().__init__(hexpand=True, vexpand=True, can_target=False)
