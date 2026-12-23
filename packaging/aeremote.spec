@@ -12,6 +12,8 @@ License:  GPL-3.0-or-later AND MIT AND BSD-3-Clause AND LGPL-2.1-or-later AND (A
 URL:      https://github.com/crgklr/aeremote
 Requires: python(abi) = %{python_abi}
 Requires: python3-gobject
+# The cairo typelib, which GTK needs and python3-gobject does not bring.
+Requires: gobject-introspection
 Requires: gtk4
 Requires: libadwaita >= 1.6
 Requires: hicolor-icon-theme

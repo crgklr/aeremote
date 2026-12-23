@@ -7,7 +7,7 @@
 #
 # In the unpacked .tar.gz everything it needs is included. From the source it
 # needs PyGObject, GTK 4 and libadwaita 1.6 or newer:
-#   Fedora:          python3-gobject gtk4 libadwaita
+#   Fedora:          python3-gobject gobject-introspection gtk4 libadwaita
 #   Debian, Ubuntu:  python3-gi python3-venv gir1.2-gtk-4.0 gir1.2-adw-1
 # Everything else goes in its own venv. (There are .rpm and .deb packages too;
 # see README.md.)
