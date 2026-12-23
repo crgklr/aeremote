@@ -2,14 +2,41 @@
 
 An Apple TV remote for Linux (GTK 4, libadwaita, [pyatv](https://pyatv.dev)).
 
-    ./install.sh        # then open "AeRemote", or run aeremote
-    aeremote --demo    # try the window with a pretend TV
+<img src="docs/screenshot.png" width="300" alt="AeRemote while something plays">
+
+## Install
+
+Packages are on the [releases page](https://github.com/aersuite/aeremote/releases):
+
+| Distro | Install |
+|---|---|
+| Fedora 44 | `sudo dnf install ./aeremote-*.fc44.x86_64.rpm` |
+| Debian 13 | `sudo apt install ./aeremote_*debian13_amd64.deb` |
+| Ubuntu 26.04 | `sudo apt install ./aeremote_*ubuntu26.04_amd64.deb` |
+
+Or, on any distro with PyGObject, GTK 4 and libadwaita 1.6 or newer, install it
+for yourself only, from this folder:
+
+    ./install.sh                # install or update
+    ./install.sh --uninstall    # remove it; keeps TV pairings
+
+Then open **AeRemote** from the app grid, or run `aeremote`.
+`aeremote --demo` tries the window with a pretend TV.
+
+## First use
 
 The first time, pick a TV and type the code it shows. It then offers a second
 code, which lets the remote show what is playing. That one is optional.
 
-On GNOME it also adds a **TV Remote** tile to Quick Settings (the menu at the top
-right). Log out and back in once for it to appear.
+## The Quick Settings tile
+
+On GNOME 48, 49 and 50 there is also a **TV Remote** tile for Quick Settings (the
+menu at the top right). Clicking it opens the remote.
+
+- From a package: log out and back in, then turn on **AeRemote** in the
+  Extensions app, or run `gnome-extensions enable aeremote@aersuite.github.io`.
+  A package cannot turn it on for you.
+- From `install.sh`: it is already on; log out and back in once for it to appear.
 
 ## The touch surface
 
@@ -36,7 +63,7 @@ right). Log out and back in once for it to appear.
 When a text field opens on the TV, a field appears here; type and it follows.
 Esc goes back to the remote.
 
-## Notes
+## What it stores and sends
 
 - Pairing keys are in `~/.config/aeremote/pyatv.json`, readable only by you.
 - App artwork comes from Apple's public store lookup, which is sent the
@@ -51,5 +78,17 @@ Esc goes back to the remote.
 - `app.py`: the window; `pad.py`: the touch surface; `widgets.py`: buttons and glyphs
 - `clicks.py`: the click sounds, made in code; `PRESS`, `RELEASE` and `SHELL` shape the buttons
 - `shell/`: the GNOME Shell extension for the Quick Settings tile
-- `tests/test_tv.py`: the real backend against pyatv's fake Apple TV
+- `tests/test_tv.py`: the real backend against pyatv's fake Apple TV (needs the pyatv source; see the file)
 - `tests/shots.py`: walks the window through every screen, off-screen, with checks
+- `scripts/package.sh fedora44|debian13|ubuntu26.04`: builds that package in a
+  podman container, into `dist/`. `packaging/vendor.txt` lists the Python
+  packages that ship inside it
+
+## License
+
+GPL-3.0-or-later. The packages also contain other people's Python packages under
+their own licenses, listed in `third-party/THIRD-PARTY.txt` in
+`/usr/share/licenses/aeremote` (Fedora) or `/usr/share/doc/aeremote` (Debian, Ubuntu).
+
+AeRemote is not affiliated with or endorsed by Apple. Apple TV and AirPlay are
+trademarks of Apple Inc.
