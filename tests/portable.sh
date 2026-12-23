@@ -21,7 +21,7 @@ if [ "${1:-}" != --inside ]; then
         arch)
             image=docker.io/library/archlinux:latest
             setup="pacman -Syu --noconfirm --needed weston xorg-server-xvfb imagemagick dbus fuse3 ttf-dejavu mesa vulkan-swrast libpulse" ;;
-        *) sed -n '2,8p' "$0" | sed 's/^# \{0,1\}//'; exit 2 ;;
+        *) sed -n '2,7p' "$0" | sed 's/^# \{0,1\}//'; exit 2 ;;
     esac
     # pyatv's source holds the fake TV that tests/test_tv.py talks to.
     pyatv=https://files.pythonhosted.org/packages/de/7e/b752fdae36f3f63243da26a6e490ac019a03f8134339cab1d82401008aca/pyatv-0.18.0.tar.gz
