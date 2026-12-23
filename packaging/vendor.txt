@@ -1,0 +1,17 @@
+# The Python packages that ship inside the .rpm and .deb files, because the
+# distros lack them or have them too old for pyatv. Everything else pyatv needs
+# is a normal package dependency (see scripts/package.sh).
+# Wheels are for x86_64, Python 3.13 (Debian 13) and 3.14 (Fedora 44, Ubuntu 26.04).
+# To update one: change the version and its hashes (pypi.org, "Download files").
+pyatv==0.18.0 --hash=sha256:3df6af5679eea809ff17954cf9f5d33c7e5ed5a8d1c90fa14090a0425ce5cd8a
+# 2.0 breaks pairing in pyatv 0.18.0; see requirements.txt.
+srptools==1.0.1 --hash=sha256:fccb44c949eb2507ba19f349a3087cb8fed2393014d7f0887b06c3186f19d1e9
+miniaudio==1.73 \
+    --hash=sha256:652ea126bba11a7e1604f6611c963c2be2d0444a0bf0949b88ffaf51f7d86922 \
+    --hash=sha256:8af74bbb1e5821ca53ccfb776c224b098b31c0778ab9d8ff3f8dbf91eb9d3809
+protobuf==7.37.1 --hash=sha256:bd78ca54d30a0569dafd4230d20891906145c06a98343e83bf71b186fca81417
+tinytag==2.3.4 --hash=sha256:6add1a1966c7fdc9b787d6aa5df975d7e9c26802a2afda57e12e3ae2f2ed224f
+zeroconf==0.154.1 \
+    --hash=sha256:614153ac6a4e8386248fefbd42d1b3a1e0eeba550df6c113ee0d33b601bc335d \
+    --hash=sha256:01c4f261f22897e9d26eea3da87b374b146f61c3b2d4131d0f1637654ce87eb5
+chacha20poly1305-reuseable==0.13.2 --hash=sha256:c7dba7c3604a9fa51bcfef9e4bfdaa3bfaadd88b6c5436a27be1c7e9c4081048

@@ -5,8 +5,11 @@
 #   ./install.sh --uninstall   remove it; keeps TV pairings
 #   ./install.sh --purge       remove it and its pairings
 #
-# Needs PyGObject, GTK 4 and libadwaita 1.6 or newer (on Fedora:
-# python3-gobject gtk4 libadwaita). Everything else goes in its own venv.
+# Needs PyGObject, GTK 4 and libadwaita 1.6 or newer:
+#   Fedora:          python3-gobject gtk4 libadwaita
+#   Debian, Ubuntu:  python3-gi python3-venv gir1.2-gtk-4.0 gir1.2-adw-1
+# Everything else goes in its own venv. (There are .rpm and .deb packages too;
+# see README.md.)
 set -euo pipefail
 
 HERE=$(cd "$(dirname "$0")" && pwd)
@@ -53,13 +56,13 @@ case "${1:-}" in
         echo "Removed."
         exit ;;
     "") ;;
-    *) sed -n '2,9p' "$0" | sed 's/^# \{0,1\}//'; exit 2 ;;
+    *) sed -n '2,6p' "$0" | sed 's/^# \{0,1\}//'; exit 2 ;;
 esac
 
 python3 -c 'import gi
 gi.require_version("Gtk", "4.0"); gi.require_version("Adw", "1")
 from gi.repository import Adw; Adw.BottomSheet' 2>/dev/null ||
-    die "PyGObject, GTK 4 and libadwaita 1.6+ are needed (Fedora: sudo dnf install python3-gobject gtk4 libadwaita)."
+    die "PyGObject, GTK 4 and libadwaita 1.6+ are needed; the top of this script lists the packages."
 
 mkdir -p "$APP" "$(dirname "$BIN")" "$(dirname "$DESKTOP")" "$(dirname "$ICON")"
 want=$(python3 -c 'import sys; print("%d.%d" % sys.version_info[:2])')
@@ -74,21 +77,10 @@ cp -r "$HERE/aeremote" "$APP/"
 cp "$HERE/data/icon.svg" "$ICON"
 cat > "$BIN" <<SH
 #!/bin/sh
-PYTHONPATH="$APP" exec "$APP/venv/bin/python" -m aeremote "\$@"
+PYTHONPATH="$APP" exec "$APP/venv/bin/python" -P -m aeremote "\$@"
 SH
 chmod +x "$BIN"
-cat > "$DESKTOP" <<D
-[Desktop Entry]
-Type=Application
-Name=AeRemote
-Comment=Control an Apple TV from this computer
-Keywords=remote;tv;appletv;aeremote;
-Exec=$BIN
-Icon=$ID
-Terminal=false
-Categories=AudioVideo;Video;
-StartupWMClass=$ID
-D
+sed "s|^Exec=.*|Exec=$BIN|" "$HERE/data/$ID.desktop" > "$DESKTOP"
 refresh
 if command -v gnome-shell >/dev/null; then
     new=no

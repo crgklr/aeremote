@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=AeRemote
+Comment=Control an Apple TV from this computer
+Keywords=remote;tv;appletv;aeremote;
+Exec=aeremote
+Icon=io.github.aersuite.aeremote
+Terminal=false
+Categories=AudioVideo;Video;
+StartupWMClass=io.github.aersuite.aeremote

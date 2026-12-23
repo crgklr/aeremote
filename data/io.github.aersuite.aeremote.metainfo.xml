@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.aersuite.aeremote</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>AeRemote</name>
+  <summary>Control an Apple TV from this computer</summary>
+  <developer id="io.github.aersuite">
+    <name>Aer Suite</name>
+  </developer>
+  <description>
+    <p>
+      AeRemote is a remote for the Apple TV on your network. Pair it once with
+      the code the TV shows, then use the touchpad, the mouse or the keyboard.
+    </p>
+    <ul>
+      <li>Swipe, click and hold on a touch surface</li>
+      <li>Type into the TV's text fields from your keyboard</li>
+      <li>See what is playing, and move through it</li>
+      <li>Open the TV's apps, change the volume, and put the TV to sleep</li>
+      <li>On GNOME, open it from a tile in Quick Settings</li>
+    </ul>
+    <p>AeRemote is not affiliated with or endorsed by Apple.</p>
+  </description>
+  <launchable type="desktop-id">io.github.aersuite.aeremote.desktop</launchable>
+  <icon type="stock">io.github.aersuite.aeremote</icon>
+  <categories>
+    <category>AudioVideo</category>
+    <category>Video</category>
+  </categories>
+  <url type="homepage">https://github.com/aersuite/aeremote</url>
+  <url type="bugtracker">https://github.com/aersuite/aeremote/issues</url>
+  <url type="vcs-browser">https://github.com/aersuite/aeremote</url>
+  <screenshots>
+    <screenshot type="default">
+      <caption>The remote while something plays</caption>
+      <image>https://raw.githubusercontent.com/aersuite/aeremote/main/docs/screenshot.png</image>
+    </screenshot>
+  </screenshots>
+  <supports>
+    <control>pointing</control>
+    <control>keyboard</control>
+  </supports>
+  <requires>
+    <display_length compare="ge">360</display_length>
+  </requires>
+  <provides>
+    <binary>aeremote</binary>
+  </provides>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="0.1.0" date="2026-12-23"/>
+  </releases>
+</component>
